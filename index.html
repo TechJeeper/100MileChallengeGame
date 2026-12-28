@@ -1,1 +1,36 @@
-blank
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>100 Miles or Goose</title>
+<meta name="claude:search" content="A funny 3D off-road driving game. Drive a tiny bargain electric truck, a mini digger, a homemade trike or a toy supercar along a 100 mile trail through town, forest, swamp, rocks, desert, snow and a mountain. Dodge boulders, bears and angry geese, stop at camp for mac and cheese, buy upgrades and break the curse. Chase, hood and driver's seat cameras, keyboard, touch or gamepad.">
+<meta name="description" content="A free 3D off-road game. Two horsepower, one hundred miles, and the geese are angry. Plays in your browser and on your phone.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#12406b">
+<meta property="og:title" content="100 Miles or Goose"><meta property="og:type" content="website"><meta property="og:description" content="Two horsepower, one hundred miles, and the geese are angry."><meta property="og:image" content="https://techjeeper.github.io/100MileChallengeGame/icons/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Miles or Goose">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script>window.oops=function(m){var b=document.getElementById('bootMsg');if(!b||window.__game&&__game.booted)return;b.innerHTML='';b.textContent='The game could not start. It needs 3D graphics (WebGL 2). Try updating the browser, turning on graphics acceleration, or another browser. '+(m||'')};addEventListener('error',function(e){oops(e.message)},true);addEventListener('unhandledrejection',function(e){oops(e.reason&&e.reason.message)})</script>
+</head>
+<body>
+<canvas id="view" aria-label="3D view of the trail"></canvas>
+<div id="fade"></div>
+<div id="hud" hidden>
+  <div id="miles"><p><b id="mi">0.0</b><span>of 100 miles</span></p><div id="strip"><i id="stripFill"></i><u id="stripMe"></u></div><p id="zone"></p></div>
+  <ul id="gauges"><li id="gP"><label>Battery</label><div><i></i></div></li><li id="gG"><label>Gas</label><div><i></i></div></li><li id="gA"><label>Axle</label><div><i></i></div></li><li id="gS"><label>Steering</label><div><i></i></div></li></ul>
+  <div id="topR"><button id="bCam" data-a="cam" aria-label="Change camera"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 11l6-4v10l-6-4z"/></svg><span id="camName">Chase</span></button><button data-a="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button></div>
+  <div id="dial"><b id="mph">0</b><span>mph</span><div id="send"><i></i><em>Send</em></div></div>
+  <div id="say" role="status" aria-live="polite" hidden><b></b><span></span></div>
+  <button id="act" data-a="act" hidden></button>
+  <div id="tip" hidden></div>
+  <div id="pops"></div>
+  <div id="pads"><div id="steer"><div id="nub"><i></i></div><p>Slide to steer</p></div><div id="btns"><button id="tHonk" data-a="honk">Honk</button><button id="tSend">Send</button><button id="tBrake">Brake</button><button id="tGas">Gas</button></div></div>
+</div>
+<main id="ui"></main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="boot"><div><h1>100 Miles<br>or Goose</h1><p id="bootMsg">Pumping the brakes full of cutting board oil</p><div class="bar"><i id="bootBar"></i></div><small id="ver"></small></div></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
