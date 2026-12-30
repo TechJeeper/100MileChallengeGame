@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
-<script>window.oops=function(m){var b=document.getElementById('bootMsg');if(!b||window.__game&&__game.booted)return;b.innerHTML='';b.textContent='The game could not start. It needs 3D graphics (WebGL 2). Try updating the browser, turning on graphics acceleration, or another browser. '+(m||'')};addEventListener('error',function(e){oops(e.message)},true);addEventListener('unhandledrejection',function(e){oops(e.reason&&e.reason.message)})</script>
+<script>window.oops=function(m){var b=document.getElementById('bootMsg');if(!b||window.__game&&__game.booted)return;b.innerHTML='';b.textContent='The game could not start. It needs 3D graphics (WebGL 2). Try updating the browser, turning on graphics acceleration, or another browser. '+(m||'')};addEventListener('error',function(e){if(e.target&&e.target.dataset&&e.target.dataset.goatcounter)return;oops(e.message)},true);addEventListener('unhandledrejection',function(e){oops(e.reason&&e.reason.message)})</script>
 </head>
 <body>
 <canvas id="view" aria-label="3D view of the trail"></canvas>
@@ -32,5 +32,6 @@
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <div id="boot"><div><h1>100 Miles<br>or Goose</h1><p id="bootMsg">Pumping the brakes full of cutting board oil</p><div class="bar"><i id="bootBar"></i></div><small id="ver"></small></div></div>
 <script type="module" src="src/main.js"></script>
+<script data-goatcounter="https://100miles.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
