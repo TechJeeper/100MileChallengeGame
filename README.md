@@ -4,12 +4,12 @@ A free 3D off-road driving game about getting a two horsepower truck to mile 100
 
 **Play:** https://techjeeper.github.io/100MileChallengeGame/
 
-- Four contraptions: a bargain electric mini truck, a mini digger, a magazine-plan trike and a toy supercar
+- Five contraptions: a bargain electric mini truck, a mini digger, a tiny tracked dump truck, a magazine-plan trike and a toy supercar
 - Seven kinds of trail: town, forest, swamp, rocks, desert, snow and a mountain
 - Chase, far, front and driver cameras
 - Works on computers, phones and tablets, with keyboard, touch or gamepad
 - Installs like an app and works offline
-- Sixteen bits of lore to find, and one goose in charge
+- Seventeen bits of lore to find, and one goose in charge
 
 ## Controls
 

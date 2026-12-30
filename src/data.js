@@ -4,6 +4,8 @@ export const RIGS = {
     size: [.56, .85, .95], rest: .34, rad: .29, cost: 0, quirk: { id: 'gen', name: 'Generator quit', btn: 'Pull the cord', n: 3, say: 'It thinks it tipped over. It has a point.' } },
   digger: { name: 'Tee-Moo Teeny Digger', kind: 'Mini digger from a shopping app', from: 'Add to cart. Regret later.', blurb: 'Slow, but it shoves rocks and logs out of the way. The tracks wander off.', best: 6, power: 6.6, top: 8.6, grip: 1.25, tough: 1.4, use: .82, mph: .14, col: 0xf2b417, plow: true,
     size: [.62, .7, .8], rest: .2, rad: .3, cost: 350, quirk: { id: 'track', name: 'Track walked off', btn: 'Shove it back on', n: 4, say: 'The left track has left.' } },
+  dumper: { name: 'The Money Badger', kind: 'Tiny tracked dump truck', from: 'Third crate from the left', blurb: 'Not fast. Goes places you can’t even walk. Honk and the bed tips the geese out, and it hauls more cash.', best: 0, power: 7, top: 9.8, grip: 1.4, tough: 1.4, use: .85, mph: .4, col: 0xf5a30f, dump: true,
+    size: [.62, .7, .9], rest: .2, rad: .3, cost: 500, quirk: { id: 'clutch', name: 'Clutch let go', btn: 'Pump the pedal', n: 3, say: 'The manual says to befriend the clutch. I think it moved out.' } },
   trike: { name: 'Popular Mayhem Trike', kind: 'Built from the back of a 1970s magazine', from: 'Found on Faceplant Marketplace', blurb: 'Fast, tippy, and the throttle has opinions. Brakes are a suggestion.', best: 6.3, power: 7.4, top: 14.5, grip: .92, tough: 1.2, use: 1, mph: 2.6, col: 0x2a63a8, tri: true,
     size: [.6, .75, 1.05], rest: .3, rad: .33, cost: 700, quirk: { id: 'stick', name: 'Throttle stuck open', btn: 'Kill switch', n: 1, say: 'There needs to be a kill switch on the bar. Oh. There is.' } },
   toy: { name: 'The Lamborgoosey', kind: 'Ages 3 to 7. Weight limit ignored.', from: 'Unmodified, except for the drill battery', blurb: 'Tiny and quick, flies off ramps. Cook the battery and it naps.', best: 73, power: 7.6, top: 13.4, grip: .95, tough: 1, use: .9, mph: 1.1, col: 0xf5c518,
@@ -28,6 +30,7 @@ export const LORE = [
   { id: 'm63', name: 'Mile 6.3', hint: 'Get past mile 6.3.', text: 'A homemade three wheeler gave up here on its solo attempt. Half its engine quit first.' },
   { id: 'shovel', name: 'The lost shovel', hint: 'Someone dropped it on the trail, past mile 9.', text: 'The real one fell off near mile 9. They went back for it. It took a while.' },
   { id: 'ducks', name: 'Pocket ducklings', hint: 'Five are hiding along the trail.', text: 'Five real ducklings once hatched before a trip. The guess was that all five fit in one pocket.' },
+  { id: 'crate', name: 'The third crate', hint: 'Tip the bed of a tiny dump truck.', text: 'Three crates of bargain machines showed up at the real shop. One held a yellow mini dump truck with a clutch and very creative instructions. It went on to win an off-road challenge.' },
   { id: 'pink', name: 'Pink dream buggy', hint: 'Look up in the forest.', text: 'The video that started it all: a pink toy car with a dirt bike engine.' },
   { id: 'bridge', name: 'Bridge of the century', hint: 'Cross the swamp.', text: 'Uncle Cliff builds a bridge so nobody gets stuck. Then somebody skips it on a bet for push-ups.' },
   { id: 'm465', name: 'Mile 46.5', hint: 'Get past mile 46.5.', text: 'The little electric car made it this far, much of it with a bent axle. The last half mile was the hardest.' },
@@ -49,6 +52,7 @@ export const SAY = {
   mac: ['Spirals! We got spirals!', 'The cheese is a powder. The powder is love.', 'This one is pea soup.'],
   gas: ['Gas for the electric car.', 'Smells like range.'], tape: ['Finally. Duct tape.', 'Tape is structural.'], donut: ['A donut the size of my head!'], trash: ['Trash bag challenge.'],
   bear: ['Bear! It wants the mac and cheese!'], bearhit: ['The bear is fine. It took the noodles.'], roll: ['The roof is also a floor.', 'Free chiropractor.'], traffic: ['Real cars are so tall.', 'Feels like a video game out here.'],
+  tip: ['Special delivery!', 'Dumped him.', 'Free to a good home.'],
   winch: ['Winch it!', 'This is why we got the winch.'], water: ['The mud is load bearing.'], plow: ['Improving the road as we go.'], cone: ['Sorry about the cones.'], log: ['The tree started it.'],
 };
 export const ZONESAY = { forest: ['Ethanol', 'You are finally off the pavement. I started a timer for when something breaks.'], swamp: ['Uncle Cliff', 'Puddles are deep. Keep your speed up and do not feed the bears.'], rock: ['Ethanol', 'This is where diffs go to die. Go around the big ones.'], desert: ['Sherpa Stu', 'I got a great shot of you being passed by a tumbleweed.'], snow: ['Ethanol', 'Everyone told you about the storm. I told you about the storm.'], mountain: ['Uncle Cliff', 'Nice rocks up here. Bus is at the top. Save your Send for the steep bits.'] };

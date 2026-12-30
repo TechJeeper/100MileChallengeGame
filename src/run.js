@@ -18,7 +18,7 @@ export class Run {
     const z = this.car.p.z; this.geese = this.geese.filter(g => g.st === 'on' || g.z > z - 70); this.movers = this.movers.filter(m => m.z > z - 60); this.ev('chunks');
   }
   say(k, p = 1) { if (this.R() < p) this.ev('say', k); }
-  honk() { this.ev('honk'); const p = this.car.p; let on = this.geese.filter(g => g.st === 'on'); if (on.length && ++this.honks >= 3) { this.honks = 0; const g = on[0]; this.drop(g); } for (const g of this.geese) if (g.st === 'idle' && g.z > p.z && g.z - p.z < 45) { g.st = 'part'; g.side = Math.sign(g.x - p.x) || 1; } for (const m of this.movers) if (m.t === 'bear' && m.z - p.z < 40) m.st = 'run'; }
+  honk() { this.ev('honk'); const p = this.car.p; let on = this.geese.filter(g => g.st === 'on'); if (this.o.rig.dump) { this.ev('tip', on.length); if (on.length) { for (const g of on) this.drop(g); this.gain(.08); this.say('tip', .7); } } else if (on.length && ++this.honks >= 3) { this.honks = 0; const g = on[0]; this.drop(g); } for (const g of this.geese) if (g.st === 'idle' && g.z > p.z && g.z - p.z < 45) { g.st = 'part'; g.side = Math.sign(g.x - p.x) || 1; } for (const m of this.movers) if (m.t === 'bear' && m.z - p.z < 40) m.st = 'run'; }
   drop(g) { g.st = 'fly'; g.t = 0; g.side = this.R() < .5 ? -1 : 1; this.gDone++; this.ev('gooseoff'); }
   fix() { if (!this.quirk) return; if (++this.taps >= this.quirk.n) { this.car.quirk = null; this.ev('fixed', this.quirk); this.quirk = null; this.qCool = 16; this.heat = 0; } else this.ev('tap', this.taps); }
   breakIt() { if (this.quirk || this.qCool > 0) return; this.quirk = this.o.rig.quirk; this.taps = 0; this.car.quirk = this.quirk.id; this.ev('quirk', this.quirk); }
@@ -65,8 +65,8 @@ export class Run {
   crash(j, o) { const c = this.car; if (this.cr > this.time) return; this.cr = this.time + .5; const d = Math.min(.42, .05 + j * .042) * (.7 + this.mile * .008) * this.E.dmg / c.rig.tough; c.hurt(d * .55 * c.axleK, d); this.ev('crash', j); this.say(j > 7 ? 'big' : 'hit', .6); if (j > 6 && this.R() < .5 && this.o.rig.quirk.id !== 'stick') this.breakIt(); }
   got(f) {
     const c = this.car; this.count[f.t] = (this.count[f.t] || 0) + 1;
-    if (f.t === 'cash') { this.cash += 2; this.gain(.012); } if (f.t === 'gas') { c.gas = Math.min(1, c.gas + .5); c.charge = Math.min(1, c.charge + .2 / c.cap); this.say('gas', .6); } if (f.t === 'tape') { c.axle = Math.min(1, c.axle + .16); c.steerHp = Math.min(1, c.steerHp + .25); this.say('tape', .7); }
-    if (f.t === 'mac') { this.gain(.3); this.say('mac', .7); } if (f.t === 'donut') { this.gain(1); this.say('donut'); } if (f.t === 'trash') { this.trash++; this.cash += 4; this.say('trash', .15); } if (f.t === 'duckling') this.ducks++; this.ev('got', f);
+    if (f.t === 'cash') { this.cash += this.o.rig.dump ? 3 : 2; this.gain(.012); } if (f.t === 'gas') { c.gas = Math.min(1, c.gas + .5); c.charge = Math.min(1, c.charge + .2 / c.cap); this.say('gas', .6); } if (f.t === 'tape') { c.axle = Math.min(1, c.axle + .16); c.steerHp = Math.min(1, c.steerHp + .25); this.say('tape', .7); }
+    if (f.t === 'mac') { this.gain(.3); this.say('mac', .7); } if (f.t === 'donut') { this.gain(1); this.say('donut'); } if (f.t === 'trash') { this.trash++; this.cash += this.o.rig.dump ? 8 : 4; this.say('trash', .15); } if (f.t === 'duckling') this.ducks++; this.ev('got', f);
   }
   birds(dt) {
     const c = this.car, p = c.p, vest = this.o.up.vest ? .5 : 1; let slot = 0;
