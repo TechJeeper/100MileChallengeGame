@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A funny 3D off-road driving game. Drive a tiny bargain electric truck, a mini digger, a tiny dump truck, a homemade trike or a toy supercar along a 100 mile trail through town, forest, swamp, rocks, desert, snow and a mountain. Dodge boulders, bears and angry geese, stop at camp for mac and cheese, buy upgrades and break the curse. Chase, hood and driver's seat cameras, keyboard, touch or gamepad.">
 <meta name="description" content="A free 3D off-road game. Two horsepower, one hundred miles, and the geese are angry. Plays in your browser and on your phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#12406b">
+<meta name="theme-color" content="#1d2620">
 <meta property="og:title" content="100 Miles or Goose"><meta property="og:type" content="website"><meta property="og:description" content="Two horsepower, one hundred miles, and the geese are angry."><meta property="og:image" content="https://techjeeper.github.io/100MileChallengeGame/icons/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Miles or Goose">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -30,7 +30,7 @@
 </div>
 <main id="ui"></main>
 <div id="toast" role="status" aria-live="polite" hidden></div>
-<div id="boot"><div><h1>100 Miles<br>or Goose</h1><p id="bootMsg">Pumping the brakes full of cutting board oil</p><div class="bar"><i id="bootBar"></i></div><small id="ver"></small></div></div>
+<div id="boot"><i id="art"></i><script>(function(){var k="hundred-goose-art",n=Math.random()*2|0;try{n=(+localStorage.getItem(k)+1)%2||0;localStorage.setItem(k,n)}catch(e){}document.getElementById("boot").className="p"+n})()</script><div><h1>100 Miles<br>or Goose</h1><p id="bootMsg">Pumping the brakes full of cutting board oil</p><div class="bar"><i id="bootBar"></i></div><small id="ver"></small></div></div>
 <script type="module" src="src/main.js"></script>
 <script data-goatcounter="https://100miles.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
